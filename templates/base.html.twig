@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Project{% endblock %}</title>
+
+    {# Manual Importmap #}
+    <script type="importmap">
+    {
+      "imports": {
+        "stimulus": "https://cdn.jsdelivr.net/npm/@hotwired/stimulus@3.3.1/dist/stimulus.js",
+        "turbo": "https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"
+      }
+    }
+    </script>
+
+    {% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {% endblock %}
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    {% block javascripts %}
+    <script type="module">
+        import { Application } from "stimulus";
+        const application = Application.start();
+
+        import * as Turbo from "turbo";
+    </script>
+    {% endblock %}
+</body>
+</html>
